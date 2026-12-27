@@ -1,0 +1,68 @@
+[
+  {
+    "id": "patrulla_basica",
+    "type": "police",
+    "name": "Unidad Patrulla Básica",
+    "description": "Patrulla policial estándar para control de orden, asistencias viales y primeros respondientes en seguridad.",
+    "cost": 450000,
+    "maintenance": 35000,
+    "speedKmh": 75,
+    "capacity": 2,
+    "skills": ["seguridad", "vial"]
+  },
+  {
+    "id": "patrulla_tactica",
+    "type": "police",
+    "name": "Unidad de Intervención Rápida",
+    "description": "Vehículo policial equipado para situaciones de alto riesgo y alteración del orden público.",
+    "cost": 850000,
+    "maintenance": 65000,
+    "speedKmh": 85,
+    "capacity": 3,
+    "skills": ["seguridad", "tactico"]
+  },
+  {
+    "id": "ambulancia_soporte",
+    "type": "medical",
+    "name": "Unidad Médica de Soporte",
+    "description": "Ambulancia dotada con paramédicos y equipo de soporte vital básico para traslados de emergencia.",
+    "cost": 600000,
+    "maintenance": 45000,
+    "speedKmh": 70,
+    "capacity": 3,
+    "skills": ["medica", "trauma"]
+  },
+  {
+    "id": "ambulancia_avanzada",
+    "type": "medical",
+    "name": "Unidad Médica Avanzada (UCI)",
+    "description": "Unidad de cuidados intensivos móviles para pacientes críticos, paros cardíacos y politraumatismos.",
+    "cost": 1200000,
+    "maintenance": 95000,
+    "speedKmh": 78,
+    "capacity": 3,
+    "skills": ["medica", "critico"]
+  },
+  {
+    "id": "motobomba_bomberos",
+    "type": "fire",
+    "name": "Unidad Contra Incendios",
+    "description": "Camión de bomberos con tanque de agua, mangueras de alta presión y herramientas de rescate estructural.",
+    "cost": 1500000,
+    "maintenance": 120000,
+    "speedKmh": 62,
+    "capacity": 5,
+    "skills": ["incendio", "rescate"]
+  },
+  {
+    "id": "unidad_rescate",
+    "type": "rescue",
+    "name": "Unidad de Rescate Especializado",
+    "description": "Vehículo 4x4 con equipo de rescate vertical, vehicular y extracción en zonas agrestes o inundadas.",
+    "cost": 950000,
+    "maintenance": 75000,
+    "speedKmh": 68,
+    "capacity": 4,
+    "skills": ["rescate", "agreste"]
+  }
+]

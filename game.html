@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consola de despacho en tiempo real de Operador CR: Centro de Mando.">
+  <title>Operador CR: Centro de Mando | Consola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-game" data-page="game">
+  <div class="app-shell app-shell--game">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="topbar-brand" href="index.html" aria-label="Volver al inicio" title="Inicio">
+          <span class="topbar-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C9A84C" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          </span>
+          <span class="topbar-brand-text">
+            <span class="topbar-brand-name">Operador CR</span>
+            <span class="topbar-brand-sub">Centro de Mando</span>
+          </span>
+        </a>
+        <div class="topbar-divider"></div>
+        <nav class="top-nav" aria-label="Navegación principal">
+          <a class="nav-link is-active" href="game.html" data-nav="game.html">
+            <span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+            <span class="nav-link-label">Consola</span>
+          </a>
+          <a class="nav-link" href="expansion.html" data-nav="expansion.html">
+            <span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+            <span class="nav-link-label">Expansión</span>
+          </a>
+          <a class="nav-link" href="profile.html" data-nav="profile.html">
+            <span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <span class="nav-link-label">Perfil</span>
+          </a>
+        </nav>
+        <div class="topbar-divider"></div>
+        <div class="topbar-context">
+          <span class="context-label">Zona operativa</span>
+          <span class="context-value" id="topbar-canton">Cargando...</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="clock-block">
+          <span class="clock-label">Hora operativa</span>
+          <span class="clock-value" id="game-clock">06:00:00</span>
+        </div>
+        <div class="turn-block">
+          <span class="turn-label">Turno / Día</span>
+          <span class="turn-value"><span id="turn-number">1</span> / <span id="day-number">1</span></span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="metric-pill" title="Presupuesto disponible">
+          <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 9h5a2 2 0 1 1 0 4H8h6a2 2 0 1 1 0 4H8"/><path d="M11 7v10"/></svg></span>
+          <span class="metric-label">CRC</span>
+          <span class="metric-value metric-value--gold" id="budget-display">0</span>
+        </div>
+        <div class="metric-pill" title="Reputación operativa">
+          <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+          <span class="metric-label">REP</span>
+          <span class="metric-value" id="reputation-display">100</span>
+        </div>
+        <div class="speed-controls" aria-label="Control de velocidad">
+          <button class="speed-btn" data-speed="1" id="speed-1">1x</button>
+          <button class="speed-btn" data-speed="2" id="speed-2">2x</button>
+          <button class="speed-btn speed-btn--pause" data-speed="0" id="speed-pause" aria-label="Pausar">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="3" height="16"/><rect x="15" y="4" width="3" height="16"/></svg>
+          </button>
+        </div>
+        <button class="icon-btn" id="audio-toggle-btn" aria-label="Activar o silenciar audio" title="Audio">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" id="audio-icon-on"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M19 5a8 8 0 0 1 0 14"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" id="audio-icon-off" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M17 9l4 4m0-4-4 4"/></svg>
+        </button>
+        <a class="icon-btn" href="expansion.html" aria-label="Ir a expansión" title="Centro de expansión">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01M12 10h.01"/></svg>
+        </a>
+        <div class="save-indicator" id="save-indicator" data-state="idle" title="Estado de guardado">
+          <span class="save-dot"></span>
+          <span class="save-text" id="save-text">Guardado local</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <aside class="panel panel--calls">
+        <div class="panel-header panel-header--compact">
+          <div class="panel-header-left">
+            <span class="panel-icon panel-icon--alert" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg>
+            </span>
+            <div>
+              <p class="panel-kicker">Línea de emergencia</p>
+              <h2 class="panel-title panel-title--sm">Llamadas entrantes</h2>
+            </div>
+          </div>
+          <span class="count-badge" id="incoming-count">0</span>
+        </div>
+
+        <div class="incoming-list" id="incoming-list" aria-live="polite">
+          <div class="empty-state" id="incoming-empty">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg>
+            </div>
+            <p class="empty-title">Sin llamadas entrantes</p>
+            <p class="empty-text">El canal está en escucha. Mantenga las unidades listas.</p>
+          </div>
+        </div>
+
+        <div class="active-call" id="active-call-panel">
+          <div class="active-call-header">
+            <div>
+              <p class="panel-kicker">Llamada activa</p>
+              <h3 class="active-call-title" id="active-call-title">Ninguna</h3>
+            </div>
+            <span class="call-timer" id="active-call-timer">00:00</span>
+          </div>
+          <div class="active-call-body" id="active-call-body">
+            <p class="active-call-placeholder">Seleccione una llamada entrante para atenderla.</p>
+          </div>
+          <div class="active-call-questions" id="active-call-questions"></div>
+          <div class="active-call-actions" id="active-call-actions">
+            <button class="btn btn-secondary btn-small" id="btn-hold-call" disabled>Poner en espera</button>
+            <button class="btn btn-ghost-danger btn-small" id="btn-dismiss-call" disabled>Descartar</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="map-panel">
+        <div class="map-toolbar">
+          <div class="map-toolbar-left">
+            <span class="map-toolbar-title">Mapa operativo</span>
+            <span class="map-toolbar-sep"></span>
+            <span class="map-coords" id="map-coords">Lat ---, Lng ---</span>
+          </div>
+          <div class="map-toolbar-right">
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-dot legend-dot--medical"></span>Médica</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--fire"></span>Incendio</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--police"></span>Seguridad</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--rescue"></span>Rescate</span>
+            </div>
+          </div>
+        </div>
+        <div class="map-container" id="map-container" aria-label="Mapa operativo de Costa Rica" role="application">
+          <div class="map-loading" id="map-loading">
+            <div class="map-loading-spinner"></div>
+            <p>Cargando mapa operativo...</p>
+          </div>
+        </div>
+        <div class="map-statusbar">
+          <span id="map-status-text">Listo para despacho.</span>
+          <span class="map-status-right" id="map-unit-count">Unidades: 0</span>
+        </div>
+      </section>
+
+      <aside class="panel panel--dispatch">
+        <div class="panel-header panel-header--compact">
+          <div class="panel-header-left">
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v6l4-4"/><path d="M12 2 8 6"/><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 2"/></svg>
+            </span>
+            <div>
+              <p class="panel-kicker">Gestión táctica</p>
+              <h2 class="panel-title panel-title--sm">Despacho y unidades</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="dispatch-section">
+          <p class="section-label">Incidente seleccionado</p>
+          <div class="selected-incident" id="selected-incident">
+            <p class="empty-inline">Ningún incidente seleccionado.</p>
+          </div>
+        </div>
+
+        <div class="dispatch-section">
+          <p class="section-label">Unidades disponibles</p>
+          <div class="unit-list" id="unit-dispatch-list">
+            <p class="empty-inline">No hay unidades cargadas.</p>
+          </div>
+        </div>
+
+        <div class="dispatch-actions">
+          <button class="btn btn-primary btn-full" id="btn-dispatch" disabled>
+            <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg></span>
+            Despachar unidad seleccionada
+          </button>
+          <button class="btn btn-secondary btn-full" id="btn-clear-route" disabled>Limpiar ruta previa</button>
+        </div>
+
+        <div class="dispatch-section dispatch-section--grow">
+          <p class="section-label">Incidentes activos</p>
+          <div class="incident-list" id="active-incidents-list">
+            <div class="empty-inline">Sin incidentes activos.</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="panel panel--log">
+      <div class="panel-header panel-header--compact panel-header--log">
+        <div class="panel-header-left">
+          <span class="panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          </span>
+          <div>
+            <p class="panel-kicker">Registro operativo</p>
+            <h2 class="panel-title panel-title--sm">Bitácora en vivo</h2>
+          </div>
+        </div>
+        <div class="log-filters">
+          <button class="chip chip--active" data-log-filter="all">Todo</button>
+          <button class="chip" data-log-filter="calls">Llamadas</button>
+          <button class="chip" data-log-filter="units">Unidades</button>
+          <button class="chip" data-log-filter="system">Sistema</button>
+        </div>
+      </div>
+      <div class="log-stream" id="log-stream" aria-live="polite" aria-label="Bitácora de eventos">
+        <div class="log-entry log-entry--system">
+          <span class="log-time">06:00:00</span>
+          <span class="log-tag">SISTEMA</span>
+          <span class="log-msg">Consola inicializada. En espera de datos de campaña.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <div class="game-footer-left">
+        <span id="footer-connection" class="footer-status" data-state="local">Modo local</span>
+        <span class="footer-sep"></span>
+        <span id="footer-shift-status">Turno en preparación</span>
+      </div>
+      <div class="game-footer-right">
+        <button class="btn btn-ghost btn-small" id="btn-save-session" type="button">
+          <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></span>
+          Guardar
+        </button>
+        <button class="btn btn-ghost btn-small" id="btn-end-turn">
+          <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v4H6z"/><path d="M4 7h16v14H4z"/><path d="M9 12h6M9 16h4"/></svg></span>
+          Cerrar turno
+        </button>
+        <a class="btn btn-ghost btn-small" href="profile.html">Perfil</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Resumen</h3>
+        <button class="icon-btn" id="modal-close" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/storage-service.js"></script>
+  <script type="module" src="js/audio.js"></script>
+  <script type="module" src="js/map-engine.js"></script>
+  <script type="module" src="js/dispatch-engine.js"></script>
+  <script type="module" src="js/game-engine.js"></script>
+  <script src="js/ui-shell.js"></script>
+</body>
+</html>

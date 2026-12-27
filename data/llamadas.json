@@ -1,0 +1,451 @@
+[
+  {
+    "id": "llamada_01",
+    "type": "medical",
+    "severity": "high",
+    "title": "Colisión frontal con prensados",
+    "callerName": "Testigo en vía",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, ¿cuál es su emergencia?" },
+      { "speaker": "Llamante", "text": "¡Mae, acabo de ver un choque durísimo entre un carro y un camión aquí cerca del puente! Hay gente prensada y entra humo del motor." },
+      { "speaker": "Operador", "text": "Entendido. ¿Me confirma la ubicación exacta y cuántas personas ocupan asistencia?" },
+      { "speaker": "Llamante", "text": "Estamos sobre la carretera principal, a unos dos kilómetros del centro. Veo al menos dos personas adentro que no responden bien." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Qué unidades debe despachar prioritariamente?",
+        "options": [
+          { "text": "Despachar Unidad Médica Avanzada y Unidad Contra Incendios.", "correct": true, "scoreBonus": 15 },
+          { "text": "Despachar únicamente patrulla policial.", "correct": false, "scoreBonus": -20 },
+          { "text": "Esperar a que haya más llamadas.", "correct": false, "scoreBonus": -30 }
+        ]
+      }
+    ],
+    "requiredType": "medical",
+    "reward": 45000
+  },
+  {
+    "id": "llamada_02",
+    "type": "fire",
+    "severity": "high",
+    "title": "Incendio estructural en vivienda",
+    "callerName": "Vecino angustiado",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, buenas tardes." },
+      { "speaker": "Llamante", "text": "¡Ayuda por favor! La casa de la esquina está agarrando fuego rapidísimo y hay cilindros de gas en la parte de atrás." },
+      { "speaker": "Operador", "text": "¿Hay personas adentro de la casa en este momento?" },
+      { "speaker": "Llamante", "text": "Los abuelitos lograron salir a la acera, pero las llamas están saltando a la casa del lado!" }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione el recurso adecuado:",
+        "options": [
+          { "text": "Enviar Unidad Contra Incendios y patrulla de apoyo perimetral.", "correct": true, "scoreBonus": 15 },
+          { "text": "Enviar solo una ambulancia básica.", "correct": false, "scoreBonus": -15 }
+        ]
+      }
+    ],
+    "requiredType": "fire",
+    "reward": 50000
+  },
+  {
+    "id": "llamada_03",
+    "type": "police",
+    "severity": "medium",
+    "title": "Asalto en local comercial",
+    "callerName": "Encargado de pulpería",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, adelante." },
+      { "speaker": "Llamante", "text": "Señor, acaban de asaltar la pulpería dos sujetos en moto con casco negro. Se acaban de dar a la fuga hacia el norte." },
+      { "speaker": "Operador", "text": "¿Alguien resultó herido o requirió atención médica?" },
+      { "speaker": "Llamante", "text": "No, por dicha estamos bien de salud, pero se llevaron el dinero de la caja y amenazaron con pistola." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Cómo proceder con el reporte?",
+        "options": [
+          { "text": "Despachar Unidad Patrulla Básica para entrevista y cierre de ruta.", "correct": true, "scoreBonus": 12 },
+          { "text": "Despachar camión de bomberos.", "correct": false, "scoreBonus": -25 }
+        ]
+      }
+    ],
+    "requiredType": "police",
+    "reward": 30000
+  },
+  {
+    "id": "llamada_04",
+    "type": "medical",
+    "severity": "medium",
+    "title": "Persona con dolor torácico agudo",
+    "callerName": "Familiar del paciente",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, ¿cuál es la emergencia?" },
+      { "speaker": "Llamante", "text": "Mi papá tiene un dolor fuerte en el pecho, le cuesta respirar y está sudando frío desde hace diez minutos." },
+      { "speaker": "Operador", "text": "Mantenga la calma. ¿Tiene antecedentes cardíacos conocidos?" },
+      { "speaker": "Llamante", "text": "Sí, presión alta y ya le había dado un preinfarto antes. Por favor manden una ambulancia rápido." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione el recurso adecuado:",
+        "options": [
+          { "text": "Despachar Unidad Médica de Soporte o Avanzada de inmediato.", "correct": true, "scoreBonus": 15 },
+          { "text": "Enviar patrulla policial sin personal médico.", "correct": false, "scoreBonus": -20 }
+        ]
+      }
+    ],
+    "requiredType": "medical",
+    "reward": 35000
+  },
+  {
+    "id": "llamada_05",
+    "type": "rescue",
+    "severity": "medium",
+    "title": "Turista extraviado en sendero montañoso",
+    "callerName": "Guía turístico local",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, ¿en qué le podemos ayudar?" },
+      { "speaker": "Llamante", "text": "Un turista extranjero se apartó del grupo oficial en el sector montañoso y lleva más de tres horas sin aparecer. Está oscureciendo." },
+      { "speaker": "Operador", "text": "¿Tiene batería en el celular o comparte ubicación GPS?" },
+      { "speaker": "Llamante", "text": "Tiene señal intermitente y nos mandó una coordenada aproximada cerca del río." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Qué unidad es la idónea para este rescate?",
+        "options": [
+          { "text": "Despachar Unidad de Rescate Especializado 4x4.", "correct": true, "scoreBonus": 15 },
+          { "text": "Despachar camión cisterna de bomberos.", "correct": false, "scoreBonus": -15 }
+        ]
+      }
+    ],
+    "requiredType": "rescue",
+    "reward": 40000
+  },
+  {
+    "id": "llamada_06",
+    "type": "false",
+    "severity": "low",
+    "title": "Reporte falso / Broma telefónica",
+    "callerName": "Voz juvenil anónima",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, adelante." },
+      { "speaker": "Llamante", "text": "Jelou, sí, mire que hay un elefante suelto aquí comiéndose las plantas del parque central jajaja." },
+      { "speaker": "Operador", "text": "Caballero, esta es la línea oficial de emergencias. ¿Me confirma si hay una situación real?" },
+      { "speaker": "Llamante", "text": "Era una broma mae, chao." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Cómo debe gestionar esta llamada?",
+        "options": [
+          { "text": "Descartar como llamada falsa y registrar bono por filtrado.", "correct": true, "scoreBonus": 10 },
+          { "text": "Despachar toda la flota disponible al parque.", "correct": false, "scoreBonus": -30 }
+        ]
+      }
+    ],
+    "requiredType": "false",
+    "reward": 10000
+  },
+  {
+    "id": "llamada_07",
+    "type": "police",
+    "severity": "medium",
+    "title": "Disputa vecinal con agresión verbal",
+    "callerName": "Vecina afectada",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, buenas." },
+      { "speaker": "Llamante", "text": "El vecino de al lado tiene la música a todo volumen, sacó machete y está amenazando con dañar el cerco de la propiedad." },
+      { "speaker": "Operador", "text": "¿Hay personas lesionadas en este momento?" },
+      { "speaker": "Llamante", "text": "Aún no, pero la situación está calrisima y tememos que pase a golpes." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione la respuesta operativa:",
+        "options": [
+          { "text": "Enviar Unidad Patrulla Básica para mediación y control.", "correct": true, "scoreBonus": 12 },
+          { "text": "Enviar camión contra incendios.", "correct": false, "scoreBonus": -20 }
+        ]
+      }
+    ],
+    "requiredType": "police",
+    "reward": 25000
+  },
+  {
+    "id": "llamada_08",
+    "type": "medical",
+    "severity": "medium",
+    "title": "Caída de altura en obra de construcción",
+    "callerName": "Capataz de obra",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, adelante." },
+      { "speaker": "Llamante", "text": "Un operario se cayó desde el segundo piso de un andamio. Está consciente pero se queja de un dolor intenso en la columna y pierna." },
+      { "speaker": "Operador", "text": "¿Puede mover las extremidades o hay sangrado visible?" },
+      { "speaker": "Llamante", "text": "Mejor no moverlo para evitar lesiones peores. Necesitamos una ambulancia urgente aquí en la obra." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Qué recurso despachar?",
+        "options": [
+          { "text": "Despachar Unidad Médica de Soporte.", "correct": true, "scoreBonus": 14 },
+          { "text": "Despachar patrulla policial únicamente.", "correct": false, "scoreBonus": -15 }
+        ]
+      }
+    ],
+    "requiredType": "medical",
+    "reward": 35000
+  },
+  {
+    "id": "llamada_09",
+    "type": "fire",
+    "severity": "low",
+    "title": "Cortocircuito en transformador público",
+    "callerName": "Comerciante local",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, buenas tardes." },
+      { "speaker": "Llamante", "text": "El transformador del poste frente al local comenzó a echar chispas fuertes y hay olor a quemado." },
+      { "speaker": "Operador", "text": "¿Hay fuego abierto o cables caídos sobre la calle?" },
+      { "speaker": "Llamante", "text": "Chispas constantes y un pequeño conato en el aislador. Ya avisamos a la compañía de luz también." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione el despacho adecuado:",
+        "options": [
+          { "text": "Enviar Unidad Contra Incendios para control preventivo.", "correct": true, "scoreBonus": 12 },
+          { "text": "Enviar ambulancia medicalizada.", "correct": false, "scoreBonus": -10 }
+        ]
+      }
+    ],
+    "requiredType": "fire",
+    "reward": 22000
+  },
+  {
+    "id": "llamada_10",
+    "type": "police",
+    "severity": "low",
+    "title": "Vehículo mal estacionado bloqueando salida",
+    "callerName": "Propietario afectado",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, adelante." },
+      { "speaker": "Llamante", "text": "Un carro desconocido se parqueó frente a mi cochera y no puedo sacar el vehículo para ir a trabajar." },
+      { "speaker": "Operador", "text": "¿Tiene número de placa visible para verificar en el registro?" },
+      { "speaker": "Llamante", "text": "Sí, la placa es CLT-452." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Cómo proceder?",
+        "options": [
+          { "text": "Registrar reporte para tránsito / patrulla de apoyo vial.", "correct": true, "scoreBonus": 8 },
+          { "text": "Despachar rescate especial y bomberos.", "correct": false, "scoreBonus": -25 }
+        ]
+      }
+    ],
+    "requiredType": "police",
+    "reward": 15000
+  },
+  {
+    "id": "llamada_11",
+    "type": "medical",
+    "severity": "high",
+    "title": "Intoxicación por alimentos en centro educativo",
+    "callerName": "Director del centro",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, buenas tardes." },
+      { "speaker": "Llamante", "text": "Tenemos varios estudiantes con vómitos severos, mareos y dolor abdominal fuerte después del almuerzo escolar." },
+      { "speaker": "Operador", "text": "¿Cuántos menores presentan síntomas y hay alguno inconsciente?" },
+      { "speaker": "Llamante", "text": "Son unos diez niños afectados por ahora, ninguno inconsciente pero sí muy deshidratados." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione la respuesta médica:",
+        "options": [
+          { "text": "Despachar múltiples unidades médicas y coordinar triage.", "correct": true, "scoreBonus": 16 },
+          { "text": "Descartar el reporte.", "correct": false, "scoreBonus": -30 }
+        ]
+      }
+    ],
+    "requiredType": "medical",
+    "reward": 48000
+  },
+  {
+    "id": "llamada_12",
+    "type": "rescue",
+    "severity": "high",
+    "title": "Vehículo arrastrado por cabeza de agua",
+    "callerName": "Testigo en puente",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, ¿cuál es su emergencia?" },
+      { "speaker": "Llamante", "text": "¡Un carro intentó cruzar el vado del río crecido y se lo llevó la corriente! Hay personas pidiendo auxilio desde el techo." },
+      { "speaker": "Operador", "text": "¿Me confirma exactamente en cuál río o sector ocurrió?" },
+      { "speaker": "Llamante", "text": "En el paso de la comunidad, el agua subió rapidísimo por las lluvias en la cordillera." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione el recurso especializado:",
+        "options": [
+          { "text": "Despachar Unidad de Rescate Especializado y apoyo médico.", "correct": true, "scoreBonus": 18 },
+          { "text": "Enviar únicamente una patrulla de tránsito.", "correct": false, "scoreBonus": -35 }
+        ]
+      }
+    ],
+    "requiredType": "rescue",
+    "reward": 60000
+  },
+  {
+    "id": "llamada_13",
+    "type": "false",
+    "severity": "low",
+    "title": "Llamada muda / Prueba de línea",
+    "callerName": "Desconocido",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, ¿aló?" },
+      { "speaker": "Llamante", "text": "(Se escuchan risas de fondo y cuelgan la llamada de inmediato)" }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Qué hacer con la llamada?",
+        "options": [
+          { "text": "Marcar como llamada falsa / muda y mantener el canal libre.", "correct": true, "scoreBonus": 8 },
+          { "text": "Despachar patrulla a investigar domicilio por sospecha.", "correct": false, "scoreBonus": -10 }
+        ]
+      }
+    ],
+    "requiredType": "false",
+    "reward": 8000
+  },
+  {
+    "id": "llamada_14",
+    "type": "police",
+    "severity": "high",
+    "title": "Sospechosos merodeando perímetro residencial",
+    "callerName": "Vecina vigilante",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, adelante." },
+      { "speaker": "Llamante", "text": "Hay dos hombres encapuchados saltando portones en la urbanización. Vigilando casas ajenas." },
+      { "speaker": "Operador", "text": "¿Logró ver si portan armas o si ya ingresaron a alguna vivienda?" },
+      { "speaker": "Llamante", "text": "Aún no entran, pero andan tocando timones y probando cerraduras." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione la unidad correcta:",
+        "options": [
+          { "text": "Despachar Unidad Patrulla Básica / Táctica en código.", "correct": true, "scoreBonus": 14 },
+          { "text": "Despachar camión cisterna.", "correct": false, "scoreBonus": -20 }
+        ]
+      }
+    ],
+    "requiredType": "police",
+    "reward": 32000
+  },
+  {
+    "id": "llamada_15",
+    "type": "fire",
+    "severity": "medium",
+    "title": "Quema ilegal de charral fuera de control",
+    "callerName": "Propietario colindante",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, buenas tardes." },
+      { "speaker": "Llamante", "text": "Un lote baldío vecino tiene una quema de basura que se salió de control y el viento está tirando chispas hacia los árboles y ranchos." },
+      { "speaker": "Operador", "text": "¿Hay riesgo directo para estructuras cercanas?" },
+      { "speaker": "Llamante", "text": "Sí, el fuego ya llegó al alambrado y amenaza una bodega de madera." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione el recurso adecuado:",
+        "options": [
+          { "text": "Despachar Unidad Contra Incendios.", "correct": true, "scoreBonus": 14 },
+          { "text": "Enviar ambulancia.", "correct": false, "scoreBonus": -15 }
+        ]
+      }
+    ],
+    "requiredType": "fire",
+    "reward": 30000
+  },
+  {
+    "id": "llamada_16",
+    "type": "medical",
+    "severity": "medium",
+    "title": "Accidente casero con quemaduras graves",
+    "callerName": "Familiar afectado",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, ¿cuál es su emergencia?" },
+      { "speaker": "Llamante", "text": "A un familiar se le derrumbó agua hirviendo en el torso y brazos. Tiene quemaduras extensas y mucho dolor." },
+      { "speaker": "Operador", "text": "Aplique agua limpia a temperatura ambiente sobre la zona afectada mientras llega la unidad." },
+      { "speaker": "Llamante", "text": "Entendido, pero por favor manden una ambulancia urgente." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Seleccione el recurso médico:",
+        "options": [
+          { "text": "Despachar Unidad Médica de Soporte.", "correct": true, "scoreBonus": 14 },
+          { "text": "Enviar patrulla policial.", "correct": false, "scoreBonus": -15 }
+        ]
+      }
+    ],
+    "requiredType": "medical",
+    "reward": 33000
+  },
+  {
+    "id": "llamada_17",
+    "type": "rescue",
+    "severity": "medium",
+    "title": "Colisión de vehículo contra poste de tendido eléctrico",
+    "callerName": "Transeúnte",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, adelante." },
+      { "speaker": "Llamante", "text": "Un automóvil chocó de frente contra un poste de concreto. El poste está partido y los cables quedaron colgando sobre el carro." },
+      { "speaker": "Operador", "text": "¿El conductor está atrapado o puede salir por sus medios?" },
+      { "speaker": "Llamante", "text": "Está aturdido adentro, pero tememos tocar el carro por el riesgo de electricidad." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Qué unidades coordinar?",
+        "options": [
+          { "text": "Despachar Bomberos, Unidad Médica y Patrulla Vial (peligro eléctrico).", "correct": true, "scoreBonus": 16 },
+          { "text": "Enviar solamente a un oficial a pie.", "correct": false, "scoreBonus": -25 }
+        ]
+      }
+    ],
+    "requiredType": "rescue",
+    "reward": 45000
+  },
+  {
+    "id": "llamada_18",
+    "type": "false",
+    "severity": "low",
+    "title": "Broma sobre extraterrestres / Falsa alarma",
+    "callerName": "Llamante anónimo",
+    "transcript": [
+      { "speaker": "Operador", "text": "Centro de Mando, buenas tardes." },
+      { "speaker": "Llamante", "text": "Hay luces extrañas en el cielo y creo que nos van a invadir los marcianos, manden naves de guerra." },
+      { "speaker": "Operador", "text": "Señor, le recuerdo que hacer llamadas falsas satura los recursos para verdaderas emergencias." },
+      { "speaker": "Llamante", "text": "(Risas) Era broma, adiós." }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "¿Cómo gestionar?",
+        "options": [
+          { "text": "Descartar llamada falsa con registro de filtrado.", "correct": true, "scoreBonus": 10 },
+          { "text": "Despachar helicóptero militar.", "correct": false, "scoreBonus": -30 }
+        ]
+      }
+    ],
+    "requiredType": "false",
+    "reward": 10000
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "canas",
+    "name": "Cañas, Guanacaste",
+    "demand": "Demanda media",
+    "multiplier": 1.0,
+    "center": [10.4378, -85.0975],
+    "zoom": 13,
+    "radiusKm": 18,
+    "stationsInitial": 3,
+    "description": "Corredor intercantonal con mezcla de emergencias viales sobre ruta 1, médicas y apoyo rural."
+  },
+  {
+    "id": "tilaran",
+    "name": "Tilarán, Guanacaste",
+    "demand": "Demanda media-baja",
+    "multiplier": 0.85,
+    "center": [10.4653, -84.9789],
+    "zoom": 13,
+    "radiusKm": 22,
+    "stationsInitial": 2,
+    "description": "Zona de lago y cordillera con traslados largos, caminos montañosos y clima cambiante."
+  },
+  {
+    "id": "liberia",
+    "name": "Liberia, Guanacaste",
+    "demand": "Demanda alta",
+    "multiplier": 1.25,
+    "center": [10.6349, -85.4407],
+    "zoom": 13,
+    "radiusKm": 16,
+    "stationsInitial": 4,
+    "description": "Centro regional con alto flujo urbano, comercial, turístico y de ruta interprovincial."
+  },
+  {
+    "id": "sanjose",
+    "name": "San José, San José",
+    "demand": "Demanda muy alta",
+    "multiplier": 1.6,
+    "center": [9.9328, -84.0807],
+    "zoom": 14,
+    "radiusKm": 10,
+    "stationsInitial": 5,
+    "description": "Densidad urbana alta, incidentes simultáneos y tiempos de respuesta críticos en el casco central."
+  },
+  {
+    "id": "heredia",
+    "name": "Heredia, Heredia",
+    "demand": "Demanda alta",
+    "multiplier": 1.3,
+    "center": [9.9988, -84.1165],
+    "zoom": 14,
+    "radiusKm": 11,
+    "stationsInitial": 4,
+    "description": "Área metropolitana con mezcla residencial, comercial e industrial de alta actividad."
+  },
+  {
+    "id": "alajuela",
+    "name": "Alajuela, Alajuela",
+    "demand": "Demanda alta",
+    "multiplier": 1.35,
+    "center": [10.0162, -84.2116],
+    "zoom": 14,
+    "radiusKm": 14,
+    "stationsInitial": 4,
+    "description": "Nudo logístico y aeroportuario con emergencias viales y médicas frecuentes."
+  },
+  {
+    "id": "cartago",
+    "name": "Cartago, Cartago",
+    "demand": "Demanda media-alta",
+    "multiplier": 1.15,
+    "center": [9.8651, -83.9189],
+    "zoom": 14,
+    "radiusKm": 13,
+    "stationsInitial": 3,
+    "description": "Zona urbana histórica y accesos montañosos con incidentes de tránsito y asistencia rural."
+  },
+  {
+    "id": "perezzeledon",
+    "name": "Pérez Zeledón, San José",
+    "demand": "Demanda media",
+    "multiplier": 1.05,
+    "center": [9.3678, -83.7024],
+    "zoom": 13,
+    "radiusKm": 28,
+    "stationsInitial": 3,
+    "description": "Región amplia del sur con cobertura rural, rescates en montaña y traslados de mayor distancia."
+  }
+]

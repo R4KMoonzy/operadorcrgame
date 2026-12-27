@@ -1,0 +1,22 @@
+﻿# Operador CR: Centro de Mando - Lote 1 (Árbol de archivos)
+
+```text
+OperadorCR/
+├── index.html
+├── game.html
+├── expansion.html
+├── profile.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── firebase-config.js      (Lote 2)
+│   ├── storage-service.js      (Lote 2)
+│   ├── audio.js                (Lote 2)
+│   ├── map-engine.js           (Lote 3)
+│   ├── dispatch-engine.js      (Lote 3)
+│   └── game-engine.js          (Lote 3)
+└── data/
+    ├── llamadas.json           (Lote 4)
+    ├── unidades.json           (Lote 4)
+    └── cantones.json           (Lote 4)
+```
